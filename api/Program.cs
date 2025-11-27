@@ -56,7 +56,7 @@ app.MapPost("/todos", async (TodoItem dto, AppDbContext db) =>
 
     if(dto.Deadline.HasValue)
     {
-        dto.Deadline = DateTime.SpecifyKind(dto.Deadline.Value. DateTimeKind.Utc)
+        dto.Deadline = DateTime.SpecifyKind(dto.Deadline.Value, DateTimeKind.Utc);
     }
     db.Todos.Add(dto);
     await db.SaveChangesAsync();
